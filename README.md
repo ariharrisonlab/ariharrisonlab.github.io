@@ -59,7 +59,7 @@ NVIDIA Inception · AWS Activate · Microsoft Founders Hub
 
 ## Leadership decisions
 
-A selection of product, infra, and positioning calls made shipping NovoMCP (full version at [ariharrisonlab.github.io/#leadership](https://ariharrisonlab.github.io/#leadership)).
+A selection of product, infra, and positioning calls made shipping NovoMCP (full version at [ariharrisonlab.github.io/#decisions](https://ariharrisonlab.github.io/#decisions)).
 
 - **Open the engine at v1.0**: Apache-2.0 top-level, BSL 1.1 → Apache 2029-07-12 for the core. The moat is FAVES compliance + FEP + the deployment service, not the code or the open models.
 - **Two MCP servers, not one**: governance separation between free-tier and paid-only tools
