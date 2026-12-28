@@ -21,9 +21,29 @@
 <link rel="preload" href="assets/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js" defer></script>
+<script type="module" src="assets/stage.js"></script>
+<script>
+  // Play the opening once per visit, and only where motion is welcome. If the 3D isn't ready quickly, skip it.
+  (function (root) {
+    try {
+      if (location.hash || sessionStorage.getItem('opening') || matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData)) return;
+    } catch (e) { return; }
+    root.classList.add('film-wait');
+    setTimeout(function () { if (!root.classList.contains('film-on')) root.classList.remove('film-wait'); }, 3000);
+  })(document.documentElement);
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
+<div class="film">
+  <div class="set" aria-hidden="true"><div class="beam"></div><div class="beam"></div></div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="card" aria-hidden="true">Ari Harrison<small>Founder, NovoMCP</small></div>
+  <div class="card" aria-hidden="true">The system between a model</div>
+  <div class="card" aria-hidden="true">and a decision that matters.</div>
+  <button class="cut" type="button">Skip</button>
+</div>
 
 <header class="top">
   <div class="wrap">
@@ -43,6 +63,7 @@
 
 <main id="main">
 <section class="hero" id="top">
+  <canvas class="hero-3d" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="say">
       <p class="who">Ari Harrison, founder of <a href="https://novomcp.com" target="_blank" rel="noopener">NovoMCP</a></p>
@@ -50,6 +71,7 @@
       <p class="lede">Getting a model to say something is easy. Building the system so its answer can be acted on is the work: safely, correctly, repeatedly, with a record of what happened. NovoMCP, the open computational chemistry engine, is what I built.</p>
       <p class="open">Open to Product Manager and <span class="nb">0-to-1</span> product leadership roles.</p>
       <div class="acts"><a class="btn" href="portfolio.html">Read the case studies</a><a class="btn line" href="#contact">Get in touch</a></div>
+      <button class="replay" type="button" hidden>Replay the opening</button>
     </div>
     <div class="portrait"><img src="assets/ari-harrison.webp" width="670" height="630" alt="Portrait of Ari Harrison"></div>
   </div>
@@ -75,8 +97,8 @@
       <p>Every surface is a door into the same engine, not a separate product. Each one has a case study: the problem, the decision, the outcome, and what I'd do differently.</p>
     </div>
     <div class="engine" id="status">
+      <div class="shot"><canvas class="shot-3d" aria-hidden="true"></canvas><h3>NovoMCP</h3></div>
       <div class="about">
-        <h3>NovoMCP</h3>
         <p><b>The open computational chemistry engine.</b> 69 tools across cheminformatics, ADMET, docking, molecular dynamics, quantum chemistry, structure prediction, and materials science, with an 11-stage discovery funnel. It speaks MCP to AI assistants and REST to everything else.</p>
         <p>Open-sourced at v1.0 in July 2026 and shipped through v1.4.3, solo. Clone it and it runs: no auth, no account, no API key. 18 tools work on a fresh clone; the rest unlock as you wire optional compute.</p>
         <p><code>pip install novomcp</code></p>
