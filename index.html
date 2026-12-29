@@ -1,568 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ari Harrison, Founder, NovoMCP · The open computational chemistry engine</title>
-<meta name="description" content="Founder of NovoMCP, the open computational chemistry engine for drug discovery and materials science. Apache-2.0, MCP + REST, 69 tools. Previously: reinforcement-learning agents for autonomous discovery in high-stakes manufacturing. Open to Product Manager and 0-to-1 product roles.">
-<meta property="og:title" content="Ari Harrison, Founder, NovoMCP">
-<meta property="og:description" content="The system between a foundation model and a decision that matters. Building the open computational chemistry engine, under real constraints.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ari Harrison, technical product manager</title>
+<meta name="description" content="Ari Harrison is a technical product manager and the creator of NovoMCP. Product decisions, earlier roles, research and contact.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://ariharrisonlab.github.io">
 <meta property="og:image" content="https://ariharrisonlab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ari Harrison, technical product manager. A switchboard whose cords link what people said to what changed.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ari Harrison, Founder, NovoMCP">
-<meta name="twitter:description" content="Building the open computational chemistry engine. Previously: autonomous discovery in high-stakes manufacturing.">
-<meta name="twitter:image" content="https://ariharrisonlab.github.io/og-image.png">
-<link rel="canonical" href="https://ariharrisonlab.github.io">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230B0E11'/><text x='50' y='70' font-family='monospace' font-size='52' font-weight='700' fill='%2335D2C3' text-anchor='middle'>▮</text></svg>">
+<meta property="og:title" content="Ari Harrison, technical product manager">
+<meta property="og:description" content="I find where people get stuck, then build the way through.">
+<meta property="og:url" content="https://ariharrisonlab.github.io/">
+<link rel="canonical" href="https://ariharrisonlab.github.io/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%23f5b92b'/><circle cx='50' cy='50' r='30' fill='%233d101a'/><circle cx='50' cy='50' r='13' fill='%23d9301e'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- Loads without holding up the page; the fallback fonts show until it arrives. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Instrument+Sans:wght@400;500;600&display=swap"></noscript>
 <style>
-  :root{
-    --ground:#0B0E11; --panel:#12171B; --panel-2:#0E1317;
-    --line:#20272D; --line-soft:#161C21;
-    --ink:#E8ECEE; --soft:#AAB3B8; --mute:#7C878E;
-    --signal:#35D2C3; --signal-dim:#1E8079;
-    --sans:'IBM Plex Sans',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
-    --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
-    --ease:cubic-bezier(.22,.61,.36,1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--ground);color:var(--ink);
-    font-family:var(--sans);font-size:15px;line-height:1.65;font-weight:400;
-    -webkit-font-smoothing:antialiased;
-    background-image:linear-gradient(rgba(22,28,33,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(22,28,33,.55) 1px,transparent 1px);
-    background-size:64px 64px;background-position:-1px -1px;
-  }
-  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
-  a{color:var(--signal);text-decoration:none;transition:color .3s var(--ease)}
-  a:hover{color:var(--ink)}
-  ::selection{background:var(--signal-dim);color:var(--ink)}
-  :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
-  code{font-family:var(--mono);font-size:.86em;color:var(--ink);background:var(--panel);padding:1px 5px;border:1px solid var(--line)}
-  .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
-  .tag{font-family:var(--mono);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
-  .tag b{color:var(--signal);font-weight:400}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#230d13);--ink:light-dark(#2a0c13,#fbeee6);--soft:light-dark(#6b4a50,#d3b6b2);--line:light-dark(#2a0c13,#7c4a52);--link:light-dark(#b3230f,#ffc94d);--yellow:#f5b92b;--ox:#3d101a;--red:#d9301e;--head:"Familjen Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,6vw,88px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,4.3vw,56px)}h2{font-size:clamp(32px,3.6vw,46px)}h3{font-size:clamp(23px,2.2vw,29px);line-height:1.12}
+p{margin:0;max-width:66ch}
+a{color:var(--link);text-underline-offset:3px}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.yellow{background:var(--yellow);color:#2a0c13;--link:#2a0c13}
+.ox{background:var(--ox);color:#fff4e8;--link:#ffcf5c;--soft:#e2c3bd}
 
-  /* top bar */
-  header.bar{position:sticky;top:0;z-index:50;background:rgba(11,14,17,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  header.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:54px}
-  .brand{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink);font-weight:500}
-  .brand .sq{color:var(--signal)}
-  .nav-right{display:flex;align-items:center;gap:28px}
-  .nav-links{display:flex;gap:26px;list-style:none}
-  .nav-links a{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-  .nav-links a:hover{color:var(--signal)}
-  .status-pill{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;align-items:center;gap:8px}
-  .dot{width:7px;height:7px;background:var(--signal);border-radius:50%;animation:pulse 2.4s infinite}
-  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(53,210,195,.5)}70%{box-shadow:0 0 0 7px rgba(53,210,195,0)}100%{box-shadow:0 0 0 0 rgba(53,210,195,0)}}
-  .hamburger{display:none;background:none;border:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px}
-  .hamburger span{display:block;width:22px;height:1.5px;background:var(--ink)}
+header .in{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;justify-content:space-between}
+header{padding:12px max(5vw,16px)}
+header strong{font:700 22px var(--head)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px}
+nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+nav a:hover{text-decoration:underline}
 
-  /* section scaffold */
-  section{padding:92px 0 8px;position:relative}
-  .field-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:14px;margin-bottom:34px}
-  .field-label::after{content:"";height:1px;flex:1;background:var(--line)}
-  .field-label .idx{color:var(--signal)}
-  .field-label .cmt{color:var(--mute);text-transform:none;letter-spacing:.04em}
+.hero{padding:clamp(16px,2.4vw,40px) max(5vw,16px) clamp(40px,5vw,72px)}
+.hero .in{display:grid;gap:32px 56px;align-items:center}
+.lead{font-size:19px;margin-top:20px;max-width:44ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.acts a{display:inline-flex;align-items:center;min-height:48px;padding:8px 20px;border:2px solid #2a0c13;border-radius:6px;font-weight:600;text-decoration:none;color:#2a0c13}
+.acts a:first-child{background:#2a0c13;color:#fff}
+.acts a:hover{background:var(--red);border-color:var(--red);color:#fff}
+@media(min-width:1000px){.hero .in{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}}
 
-  /* HERO */
-  .hero{padding-top:68px;border-bottom:1px solid var(--line);padding-bottom:0}
-  .hero .eyebrow{margin-bottom:30px}
-  .hero h1{font-size:clamp(38px,6.4vw,80px);line-height:.99;font-weight:700;letter-spacing:-.035em;text-wrap:balance;margin-bottom:26px;color:var(--ink)}
-  .hero h1 .cy{color:var(--signal)}
-  .hero .lede{max-width:62ch;color:var(--soft);font-size:16.5px;line-height:1.75}
-  .hero .lede b{color:var(--ink);font-weight:600}
-  .hero .sub{font-family:var(--mono);font-size:13px;letter-spacing:.04em;color:var(--ink);margin-top:22px;max-width:62ch;line-height:1.7}
-  .hero-links{display:flex;flex-wrap:wrap;gap:22px;margin-top:36px}
-  .hero-links a{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--soft);padding-bottom:5px;border-bottom:1px solid var(--line)}
-  .hero-links a:hover{color:var(--signal);border-bottom-color:var(--signal)}
+.board{position:relative;background:linear-gradient(#4d1723,#350c15);border-radius:18px;padding:20px clamp(10px,2vw,26px) 34px;color:#fff4e8;box-shadow:inset 0 2px 0 #7b3542,inset 0 -6px 0 #22060c,0 14px 0 #c98f13}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(56px,13vw,190px)}
+.cols>div{display:flex;flex-direction:column}.cols .r h2{padding-left:calc(28px + clamp(6px,1vw,14px))}
+.cols h2{font-size:19px;padding-bottom:12px}
+.cols ul{list-style:none;margin:0;padding:0;flex:1;display:grid;grid-auto-rows:1fr;gap:12px}
+.cols li{display:flex;align-items:center;gap:clamp(6px,1vw,14px)}
+.cols .r li{flex-direction:row-reverse}
+.cols li a{flex:1;align-self:stretch;display:flex;align-items:center;min-height:60px;padding:7px 11px;background:#fff6e2;color:#2a0c13;border-radius:3px;font-size:15px;line-height:1.25;font-weight:500;text-decoration:none;box-shadow:inset 0 0 0 1px #0002,0 2px 0 #1c050a}
+.jack{flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#12030699 0 34%,#b98a35 36% 48%,#f3d38a 50% 60%,#8a6120 64%);box-shadow:0 2px 0 #1c050a}
+.board svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.board g,.board li{transition:opacity .15s}
+.board.on g:not(.hit),.board.on li:not(.hit){opacity:.25}
+@media(max-width:560px){.cols li a{font-size:13.5px;padding:6px 7px}.jack{width:22px;height:22px}.cols{column-gap:48px}.board{margin-inline:-8px}nav{gap:0 16px}nav a{font-size:16px}.cols h2{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.board g,.board li{transition:none}}
 
-  /* characteristics table */
-  .chars{margin-top:46px;border-top:1px solid var(--line)}
-  .char{display:grid;grid-template-columns:52px 1fr auto;align-items:baseline;gap:20px;padding:15px 4px;border-bottom:1px solid var(--line);transition:background .3s var(--ease),padding .3s var(--ease)}
-  .char:hover{background:var(--panel);padding-left:14px}
-  .char .k{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.1em}
-  .char .v{font-family:var(--mono);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
-  .char .n{font-family:var(--mono);font-size:26px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
-  .char .n .u{font-size:12px;color:var(--signal);letter-spacing:.04em;margin-left:3px}
+.now{display:grid;gap:36px 64px}
+.now p+p{margin-top:16px}.now h2{margin-bottom:22px}
+.facts{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-content:start}
+.facts div{border-top:3px solid var(--yellow);padding-top:12px}
+.facts dt{font:700 clamp(44px,5vw,68px)/1 var(--head)}
+.facts dd{margin:8px 0 0;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:20px}
+.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+@media(min-width:900px){.now{grid-template-columns:1fr 1fr}}
 
-  /* generic rows (Status / Stack) */
-  .rows{border-top:1px solid var(--line)}
-  .row{display:grid;grid-template-columns:158px 1fr;gap:32px;padding:24px 4px;border-bottom:1px solid var(--line)}
-  .row .rk{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);padding-top:5px}
-  .row .rv{color:var(--soft);font-size:15px;line-height:1.7}
-  .row .rv b{color:var(--ink);font-weight:600}
-  .ship{list-style:none;display:flex;flex-direction:column;gap:11px}
-  .ship li{position:relative;padding-left:22px}
-  .ship li::before{content:"→";position:absolute;left:0;top:0;color:var(--signal);font-family:var(--mono);font-size:12px}
+.intro{margin-top:16px;color:var(--soft);font-size:18px}
+article{border-top:3px solid var(--line);padding:26px 0 44px;display:grid;gap:20px 56px}
+h2+article,.intro+article{margin-top:40px}article:last-of-type{padding-bottom:0}
+article .links{margin-top:6px}
+.say{display:grid;gap:18px 32px;margin:0}
+.say dt{font-weight:600;color:var(--link)}.say dd{margin:4px 0 0}
+@media(min-width:760px){.say{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){article{grid-template-columns:minmax(0,4fr) minmax(0,8fr)}}
+.big{border-bottom:1px solid var(--line);padding-bottom:22px;max-width:none}.tales .big b{font-size:clamp(28px,3.2vw,42px);line-height:1.08;margin-bottom:10px;color:var(--link)}.big span{display:block;max-width:66ch}
+@media(min-width:760px){.big{grid-column:1/-1}}
+.role{color:var(--soft);margin-top:8px}
+.tales{display:grid;gap:18px 32px;align-content:start}
+.tales b{display:block;font:600 20px/1.2 var(--head);margin-bottom:6px}
+@media(min-width:760px){.tales.two{grid-template-columns:1fr 1fr}}
 
-  /* ABOUT */
-  .about{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
-  .about-text p{color:var(--soft);font-size:15.5px;line-height:1.85;max-width:60ch}
-  .about-text p+p{margin-top:20px}
-  .about-text b{color:var(--ink);font-weight:600}
-  .about-text em{font-style:italic;color:var(--ink)}
-  .spec{border:1px solid var(--line);background:var(--panel-2)}
-  .spec .sh{font-family:var(--mono);font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--signal);padding:16px 20px;border-bottom:1px solid var(--line)}
-  .spec dl{margin:0}
-  .spec .srow{display:grid;grid-template-columns:118px 1fr;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.55}
-  .spec .srow:last-child{border-bottom:none}
-  .spec dt{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);padding-top:2px}
-  .spec dd{color:var(--soft);margin:0}
-  .spec dd b{color:var(--ink);font-weight:600}
-
-  /* DECISIONS */
-  .decks{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-  .deck{background:var(--panel-2);padding:28px 28px 26px;display:flex;flex-direction:column;gap:13px;transition:background .35s var(--ease)}
-  .deck:hover{background:var(--panel)}
-  .deck .dh{display:flex;justify-content:space-between;align-items:center}
-  .deck .dcat{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal)}
-  .deck .dnum{font-family:var(--mono);font-size:11px;color:var(--mute)}
-  .deck h3{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:var(--ink)}
-  .deck .body{font-size:14.5px;color:var(--soft);line-height:1.7}
-  .deck .body b{color:var(--ink);font-weight:600}
-  .deck .res{margin-top:auto;padding-top:13px;border-top:1px dashed var(--line);font-size:14px;line-height:1.65;color:var(--ink)}
-  .deck .res span{font-family:var(--mono);font-size:11.5px;color:var(--signal);letter-spacing:.1em;margin-right:4px}
-
-  /* PRACTICE */
-  .practice-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 32px;margin-bottom:22px}
-  .practice-head h3{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-  .practice-head p{color:var(--soft);font-size:15px;max-width:62ch}
-  .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-top:2px solid var(--signal)}
-  .pcell{background:var(--panel-2);padding:22px 24px 24px}
-  .pcell .pk{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--signal);margin-bottom:10px}
-  .pcell p{font-size:14.5px;color:var(--soft);line-height:1.65}
-  .pcell .pref{display:inline-block;margin-top:10px;font-family:var(--mono);font-size:11.5px;letter-spacing:.06em}
-
-  /* BOUNDARIES */
-  .bounds{border:1px solid var(--line);border-left:2px solid var(--signal);background:linear-gradient(180deg,var(--panel-2),transparent)}
-  .bounds .bhead{padding:26px 30px 20px;border-bottom:1px solid var(--line)}
-  .bounds .bhead h3{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
-  .bounds .bhead p{color:var(--soft);font-size:14.5px;max-width:66ch;margin-top:8px}
-  .blist{list-style:none}
-  .blist li{display:grid;grid-template-columns:186px 1fr;gap:28px;padding:17px 30px;border-bottom:1px solid var(--line-soft);font-size:14.5px;color:var(--soft);line-height:1.6}
-  .blist li:last-child{border-bottom:none}
-  .blist .bt{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink);padding-top:2px}
-
-  /* PUBLICATIONS */
-  .pubs{list-style:none;border-top:1px solid var(--line)}
-  .pub{display:grid;grid-template-columns:88px 1fr;gap:28px;padding:28px 4px;border-bottom:1px solid var(--line);transition:padding .3s var(--ease)}
-  .pub:hover{padding-left:12px}
-  .pub .py{font-family:var(--mono);font-size:12px;color:var(--mute);padding-top:4px}
-  .pub h3{font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.3;color:var(--ink);margin-bottom:6px;text-wrap:balance}
-  .pub .pv{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--signal);text-transform:uppercase;margin-bottom:12px}
-  .pub .pd{font-size:14.5px;color:var(--soft);line-height:1.7;max-width:74ch}
-  .pub .pd b{color:var(--ink);font-weight:600}
-  .pub .pl{display:inline-block;margin-top:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em}
-
-  /* PROJECTS */
-  .projs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
-  .proj{background:var(--panel-2);padding:28px;display:flex;flex-direction:column;transition:background .35s var(--ease)}
-  .proj:hover{background:var(--panel)}
-  .proj .pt{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--signal);margin-bottom:14px}
-  .proj h3{font-size:19px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--ink);margin-bottom:12px}
-  .proj .pb{font-size:14px;color:var(--soft);line-height:1.65;flex:1}
-  .proj .pb b{color:var(--ink);font-weight:600}
-  .proj .plinks{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px}
-  .proj .plinks a{font-family:var(--mono);font-size:11px;letter-spacing:.04em}
-
-  /* WRITING */
-  .writing{list-style:none;border-top:1px solid var(--line)}
-  .post{display:grid;grid-template-columns:100px 1fr;gap:28px;padding:22px 4px;border-bottom:1px solid var(--line);align-items:baseline;transition:padding .3s var(--ease)}
-  .post:hover{padding-left:12px}
-  .post .pdate{font-family:var(--mono);font-size:12px;color:var(--mute)}
-  .post h3{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em;transition:color .3s var(--ease)}
-  .post:hover h3{color:var(--signal)}
-  .post .pex{font-size:14px;color:var(--soft);margin-top:6px;line-height:1.6}
-  .more{display:inline-flex;align-items:center;gap:8px;margin-top:26px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--signal);border-bottom:1px solid transparent;padding-bottom:3px}
-  .more:hover{border-bottom-color:var(--signal)}
-
-  /* CONTACT */
-  .contact{border:1px solid var(--line);padding:44px 40px;background:var(--panel-2)}
-  .contact p.big{font-size:clamp(19px,2.3vw,26px);font-weight:600;letter-spacing:-.02em;line-height:1.35;color:var(--ink);max-width:38ch;text-wrap:balance}
-  .clinks{display:flex;flex-wrap:wrap;gap:24px;margin-top:26px}
-  .clinks a{font-family:var(--mono);font-size:13px;letter-spacing:.02em;padding-bottom:5px;border-bottom:1px solid var(--line)}
-  .clinks a:hover{border-bottom-color:var(--signal)}
-  .cnote{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:22px;letter-spacing:.05em}
-
-  footer{margin-top:92px;border-top:1px solid var(--line)}
-  footer .wrap{display:flex;justify-content:space-between;align-items:center;padding:26px 32px;flex-wrap:wrap;gap:16px}
-  footer .fl{font-family:var(--mono);font-size:11px;color:var(--mute);letter-spacing:.05em;max-width:52ch}
-  footer .fr{display:flex;gap:20px;list-style:none}
-  footer .fr a{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-  footer .fr a:hover{color:var(--signal)}
-
-  /* reveal */
-  .rev{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-  .rev.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}.dot{animation:none}html{scroll-behavior:auto}}
-
-  @media (max-width:860px){
-    .wrap{padding:0 20px}
-    .nav-links{display:none}
-    .nav-links.open{display:flex;flex-direction:column;position:absolute;top:54px;left:0;right:0;background:var(--ground);border-bottom:1px solid var(--line);padding:20px 24px;gap:16px}
-    .hamburger{display:flex}
-    .about{grid-template-columns:1fr;gap:36px}
-    .decks,.projs,.pgrid{grid-template-columns:1fr}
-    .row,.blist li,.pub,.post{grid-template-columns:1fr;gap:8px}
-    .spec .srow{grid-template-columns:104px 1fr}
-    .char{grid-template-columns:42px 1fr auto;gap:12px}
-    section{padding:70px 0 8px}
-  }
+.ways{display:grid;gap:28px 40px;margin-top:36px}
+.ways div{border-top:3px solid #2a0c13;padding-top:16px}.ways p{margin-top:10px}
+@media(min-width:800px){.ways{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pubs{list-style:none;padding:0;margin:36px 0 0}
+.pubs li{border-top:1px solid var(--line);padding:18px 0;display:grid;gap:4px 56px}
+.pubs a{font-weight:600}.pubs li>a,.say dd>a:only-child{display:inline-flex;align-items:center;min-height:44px}.pubs span{color:var(--soft)}
+@media(min-width:900px){.pubs li{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.mail{display:inline-block;padding-block:10px;font:700 clamp(22px,4.4vw,52px)/1.2 var(--head);margin-top:22px;overflow-wrap:anywhere}
+.end p{margin-top:18px}
 </style>
 </head>
 <body>
-
-<header class="bar">
-  <div class="wrap">
-    <a href="#top" class="brand"><span class="sq">▮</span> ARI HARRISON</a>
-    <div class="nav-right">
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#decisions">Decisions</a></li>
-        <li><a href="#practice">Practice</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="portfolio.html">Portfolio</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-      <span class="status-pill"><span class="dot"></span> Open to PM &amp; 0-to-1 product roles</span>
-      <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
-    </div>
-  </div>
-</header>
-
-<div class="wrap">
-
-  <section class="hero" id="top">
-    <div class="eyebrow tag rev">Founder <b>·</b> NovoMCP <b>·</b> the open computational chemistry engine</div>
-    <h1 class="rev">The system between a model<br>and a decision that <span class="cy">matters.</span></h1>
-    <p class="lede rev">Getting a model to say something is easy. Building the system so its answer can be acted on is the work: safely, correctly, repeatedly, with a record of what happened. <b>NovoMCP is what I built:</b> the open computational chemistry engine, MCP + REST, Apache-2.0, boots with zero external services. Before it, reinforcement-learning agents for autonomous discovery in high-stakes manufacturing. The domain changed; the systems thinking did not.</p>
-    <p class="sub rev">Open to Product Manager and 0-to-1 product leadership roles. Product decisions, systems that make models actionable, and domain-specific tooling.</p>
-
-    <div class="hero-links rev">
-      <a href="https://github.com/ariharrisonlab" target="_blank" rel="noopener">GitHub ↗</a>
-      <a href="https://scholar.google.com/citations?hl=en&user=O3Bdfh8AAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
-      <a href="https://www.linkedin.com/in/ariharrisonlab/" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://x.com/ariharrisonlab" target="_blank" rel="noopener">X ↗</a>
-    </div>
-
-    <div class="chars">
-      <div class="char rev"><span class="k">01</span><span class="v">Product surfaces shipped on one engine</span><span class="n">6</span></div>
-      <div class="char rev"><span class="k">02</span><span class="v">Pricing · credit ladder collapsed to two paths</span><span class="n">4 → 2</span></div>
-      <div class="char rev"><span class="k">03</span><span class="v">Services moved Azure → AWS · no customer-visible downtime</span><span class="n">~30</span></div>
-      <div class="char rev"><span class="k">04</span><span class="v">Tools in the open engine</span><span class="n">69</span></div>
-      <div class="char rev"><span class="k">05</span><span class="v">Endpoints beat the current TDC #1</span><span class="n">3<span class="u">/22</span></span></div>
-      <div class="char rev"><span class="k">06</span><span class="v">Backing · NVIDIA / AWS / Microsoft</span><span class="n">3</span></div>
-    </div>
-  </section>
-
-  <section id="decisions">
-    <div class="field-label rev"><span class="idx">§</span> Decisions <span class="cmt">// selected product decisions from building and shipping NovoMCP</span></div>
-    <div class="decks">
-      <div class="deck rev">
-        <div class="dh"><span class="dcat">Distribution · Moat</span><span class="dnum">D-01</span></div>
-        <h3>I opened the engine at v1.0.</h3>
-        <p class="body">The straightforward call was to keep it closed and sell a hosted platform. I open-sourced it instead: Apache-2.0 top level, BSL 1.1 → Apache 2029 for the orchestration core. The moat is <b>compliance, FEP, and the deployment service</b>. Not the code that calls RDKit and orchestrates docking.</p>
-        <div class="res"><span>RESULT →</span> Distribution flips from "sign up" to "clone the repo." Adoption compounds where a platform pitch can't reach. Regulated buyers still need validated compliance screening; that is what they buy.</div>
-      </div>
-      <div class="deck rev">
-        <div class="dh"><span class="dcat">Positioning · Copy</span><span class="dnum">D-02</span></div>
-        <h3>Engine, never platform.</h3>
-        <p class="body">Platform, OS, infrastructure, orchestration: every competitor uses those nouns, so they collide. I locked the public language to <b>computational chemistry engine</b>, with one test on every sentence: could a competitor put this on their homepage unchanged? If yes, replace the noun.</p>
-        <div class="res"><span>RESULT →</span> One word does the work of a positioning deck. Sales copy, marketing, the assistant's own prompts. The same word everywhere.</div>
-      </div>
-      <div class="deck rev">
-        <div class="dh"><span class="dcat">Trust · Cut</span><span class="dnum">D-03</span></div>
-        <h3>Killed the autonomous campaign system.</h3>
-        <p class="body">The original product had a campaign / quality-gate schema for autonomous runs. I cut it. <b>Human-in-the-loop via MCP elicitation</b> at every funnel stage replaced it. The user's own assistant prompts them at each gate.</p>
-        <div class="res"><span>RESULT →</span> Less code, a clearer trust model, and the funnel runs inside the assistant the user already trusts. The audit log is the quality gate now.</div>
-      </div>
-      <div class="deck rev">
-        <div class="dh"><span class="dcat">Infra · Unit economics</span><span class="dnum">D-04</span></div>
-        <h3>Scale-to-zero by default.</h3>
-        <p class="body">Every compute service ships with <b>min_replicas = 0</b>. Only the public-path surfaces keep a warm replica. Pre-warm is an opt-in tier capability, not a default cost. I carried the cold-start posture from Azure forward to AWS rather than retrofitting it later.</p>
-        <div class="res"><span>RESULT →</span> Unit economics stay honest from day one. The bill does not grow with idle.</div>
-      </div>
-      <div class="deck rev">
-        <div class="dh"><span class="dcat">Go-to-market · Pricing</span><span class="dnum">D-05</span></div>
-        <h3>Self-hosted or set up for you. No middle.</h3>
-        <p class="body">The prior model had a Free / Core / Scale / Enterprise credit ladder. I killed all of it at the OSS launch. Two paths now: <b>self-hosted, free forever</b> (Apache-2.0) or a <b>deployment service, contact for pricing</b> (NovoMCP sets the engine up on your infrastructure under a branded subdomain, with the FAVES and FEP APIs). No self-serve middle tier.</p>
-        <div class="res"><span>RESULT →</span> The ladder was noise between the two real buyers: someone who runs the engine, and someone who wants it set up and supported. Removing the middle cut decision friction and a lot of billing complexity.</div>
-      </div>
-      <div class="deck rev">
-        <div class="dh"><span class="dcat">Trust · Security</span><span class="dnum">D-06</span></div>
-        <h3>Security as a default, not a feature.</h3>
-        <p class="body">For a product sold into regulated pipelines, security posture has to be a property of the system, not something negotiated per service. Every hosted service went <b>private by default</b>, with one deploy path for all of them, even though it made CI slower to set up than opening a few holes would have.</p>
-        <div class="res"><span>RESULT →</span> One answer to "what's exposed?" for every service. New services inherit the same posture with no extra work and no exceptions to explain.</div>
-      </div>
-    </div>
-  </section>
-
-  <section id="practice">
-    <div class="field-label rev"><span class="idx">§</span> Product practice <span class="cmt">// the work, in PM terms, with the evidence</span></div>
-    <div class="practice-head rev">
-      <h3>Solo, end to end.</h3>
-      <p>No team to delegate to, so every product function ran through one person. Each cell points at the evidence. <a href="portfolio.html">Product case studies (problem, decision, outcome) →</a></p>
-    </div>
-    <div class="pgrid rev">
-      <div class="pcell"><div class="pk">Problem framing</div><p>Reframed the product from "better predictions" to "predictions that can be acted on": compliance, provenance, and a record of each run.</p><a class="pref" href="#about">About →</a></div>
-      <div class="pcell"><div class="pk">Prioritization</div><p>Cut the autonomous campaign system for human-in-the-loop gates; retired the hosted platform to focus on the engine and two paid services.</p><a class="pref" href="#decisions">D-01 · D-03 →</a></div>
-      <div class="pcell"><div class="pk">Go-to-market</div><p>Open-source distribution, one positioning noun held across every surface, and pricing collapsed from a four-tier credit ladder to two paths.</p><a class="pref" href="#decisions">D-01 · D-02 · D-05 →</a></div>
-      <div class="pcell"><div class="pk">Unit economics</div><p>Scale-to-zero compute by default, so cost tracks use rather than idle capacity.</p><a class="pref" href="#decisions">D-04 →</a></div>
-      <div class="pcell"><div class="pk">Trust, regulated domain</div><p>FAVES compliance screening with stated limits, published validation, and an audit trail on every run.</p><a class="pref" href="#boundaries">Boundaries →</a></div>
-      <div class="pcell"><div class="pk">Execution</div><p>Engineering, infrastructure, docs, the marketing site, partner work with NVIDIA, and launch content, shipped as one person.</p><a class="pref" href="#status">Status →</a></div>
-    </div>
-  </section>
-
-  <section id="about">
-    <div class="field-label rev"><span class="idx">§</span> About</div>
-    <div class="about">
-      <div class="about-text rev">
-        <p>The interesting problem is not getting a model to <em>say</em> something. It is building the system around the model so its output can be acted on: safely, correctly, repeatedly, with a record of what happened. That is the work.</p>
-        <p><b>NovoMCP is what I built.</b> One computational chemistry engine, 69 in-silico tools across ADMET, docking, molecular dynamics, quantum chemistry, structure prediction, and compliance, that speaks both <b>MCP</b> (Claude Desktop, Cursor, Codex, Zed, any MCP-compatible assistant) and <b>REST</b> (any pipeline that posts JSON). Two ways to run it: self-host under Apache-2.0 on your own hardware, or have NovoMCP set it up on your infrastructure, under a branded subdomain, with the hosted FAVES compliance API and FEP alongside. Same engine either way.</p>
-        <p><b>The product work, named plainly.</b> Discovery: the core problem was never model accuracy; it was that model output could not be acted on safely, so the product became the system around the model. Prioritization: what to build, what to cut (the autonomous campaign system), and what to delay. Go-to-market: an open engine for adoption, and a deployment service and hosted compliance API as the paid path. Constraints optimized for: unit economics (scale-to-zero), trust (human-in-the-loop, an audit trail on every run), and adoption (clone and run, no account). <a href="portfolio.html">See the full product portfolio →</a></p>
-        <p><b>Before NovoMCP:</b> reinforcement-learning agents for autonomous discovery in high-stakes manufacturing. The systems ran continuously, diagnosed their own failures, and improved without intervention. Different domain, same problem shape. The agent is not the product; the system that makes the agent safe to deploy is the product. That is the throughline.</p>
-      </div>
-      <div class="spec rev">
-        <div class="sh">The Stack</div>
-        <dl>
-          <div class="srow"><dt>The Engine</dt><dd>MCP + REST, <b>69 tools</b>, 18 always-available on a fresh clone (v1.4.3)</dd></div>
-          <div class="srow"><dt>Runs Local</dt><dd>Boots with zero external services. No auth, no account, no API key; audit to <code>~/.novo/audit.jsonl</code></dd></div>
-          <div class="srow"><dt>Desktop GPU</dt><dd>Novo Station: the compute core on NVIDIA DGX Spark (GB10), one compose file</dd></div>
-          <div class="srow"><dt>Pluggable Spine</dt><dd>Auth · metering · audit swap local ↔ hosted ↔ custom by env flag, same code standalone or operated</dd></div>
-          <div class="srow"><dt>Open Compute</dt><dd>RDKit · GROMACS · AutoDock-GPU · OpenFold · Boltz · Gnina · xTB · ANI-2x · AIMNet2 · MACE</dd></div>
-          <div class="srow"><dt>License</dt><dd>Apache-2.0 (orchestration core BSL 1.1 → Apache 2029-07-12)</dd></div>
-          <div class="srow"><dt>Compliance</dt><dd>FAVES V4 (hosted): 8 regulatory frameworks, 1,585 structural alerts</dd></div>
-          <div class="srow"><dt>Surfaces</dt><dd>MCP · REST · Workbench (v1.5.x) · Chrome ext · Word add-in · dashboard</dd></div>
-          <div class="srow"><dt>Verticals</dt><dd>Drug discovery + materials science</dd></div>
-          <div class="srow"><dt>Ecosystem</dt><dd>NVIDIA Inception · AWS Activate · Microsoft Founders Hub</dd></div>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section id="status">
-    <div class="field-label rev"><span class="idx">§</span> Status <span class="cmt">// current</span></div>
-    <div class="rows">
-      <div class="row rev">
-        <div class="rk">Building</div>
-        <div class="rv"><b>NovoMCP</b>: the open computational chemistry engine. MCP + REST, 69 tools, self-hostable under Apache-2.0 or set up by NovoMCP on your infrastructure under a branded subdomain. Solo founder.</div>
-      </div>
-      <div class="row rev">
-        <div class="rk">Shipped</div>
-        <div class="rv">
-          <ul class="ship">
-            <li>Open-sourced NovoMCP at v1.0 (July 2026): engine, compute wrappers, surfaces, and trained models, with the weights on <a href="https://huggingface.co/NovoMCP" target="_blank" rel="noopener">Hugging Face</a>. Clone it and it runs: no auth, no account, no API key.</li>
-            <li>Shipped through <b>v1.4.3</b>: GPU-accelerated paths for geometry, energy, and conformer search, chosen per call, and one codebase that runs standalone or hosted. <code>pip install novomcp</code>.</li>
-            <li>Moved ~30 services from Azure to AWS with no customer-visible downtime, then cut the hosted footprint to one API for the open-source launch.</li>
-            <li>Three audited wins over the current TDC ADMET #1 (NovoExpert) and the FAVES V4 compliance API for regulated pipelines; both on ChemRxiv.</li>
-            <li>Ported the compute core to NVIDIA DGX Spark as <a href="https://novomcp.com/novo-station" target="_blank" rel="noopener">Novo Station</a>: GPU MD, docking, neural-network potentials, and 31 ADMET models on one desktop GB10, at 1.2–1.5× a datacenter L40S's throughput per watt. <a href="https://www.novomcp.com/news/what-actually-breaks-when-you-port-a-chemistry-stack-to-dgx-spark" target="_blank" rel="noopener">Field report</a>.</li>
-            <li>Spun out standalone open repos: <a href="https://github.com/NovoMCP/gromacs-md" target="_blank" rel="noopener">gromacs-md</a>, <a href="https://github.com/NovoMCP/novomcp-nnp" target="_blank" rel="noopener">novomcp-nnp</a>, <a href="https://github.com/NovoMCP/novomcp-qm" target="_blank" rel="noopener">novomcp-qm</a>, <a href="https://github.com/NovoMCP/novomcp-lite" target="_blank" rel="noopener">novomcp-lite</a>, and <a href="https://github.com/ariharrisonlab/NovoMD" target="_blank" rel="noopener">NovoMD</a>.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="row rev">
-        <div class="rk">Backed by</div>
-        <div class="rv">NVIDIA Inception <span class="mono" style="color:var(--mute)">·</span> AWS Activate <span class="mono" style="color:var(--mute)">·</span> Microsoft Founders Hub</div>
-      </div>
-      <div class="row rev">
-        <div class="rk">Open to</div>
-        <div class="rv"><b>Product Manager and 0-to-1 product leadership roles.</b> San Francisco / Bay Area or remote. Production AI systems, MCP-shaped infrastructure, and applied AI where correctness is the requirement. <a href="#contact">Reach me ↓</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="boundaries">
-    <div class="field-label rev"><span class="idx">§</span> Boundaries <span class="cmt">// what I don't claim</span></div>
-    <div class="bounds rev">
-      <div class="bhead">
-        <h3>Stated limits.</h3>
-        <p>A limit named plainly is the strongest credibility instrument available. Nobody fabricates a limitations page. Here is where the work stops.</p>
-      </div>
-      <ul class="blist">
-        <li><span class="bt">Clinical model</span>NovoExpert-3 is validated on cardiovascular and GI endpoints, and explicitly out-of-domain on oncology, CNS, and infectious. The model suppresses a number there rather than emit a low-confidence one.</li>
-        <li><span class="bt">ADMET wins</span>Three endpoints beat the current TDC #1 (MapLight+GNN) on AUPRC, margins +0.003 to +0.013. None clears the +0.02 landmark margin. Audited against the live TDC leaderboard, not self-reported.</li>
-        <li><span class="bt">FAVES</span>A screening and liability instrument, not a regulatory sign-off. It returns status, alerts, and provenance; a human owns the submission.</li>
-        <li><span class="bt">Novo Station</span>The compute core, not the whole engine: structure prediction, generative design, and free-energy methods run on the standard deployment. Raw MD speed on GB10 is about 0.4× an L40S; the advantage is throughput per watt.</li>
-        <li><span class="bt">Workbench</span>Ships as open source in v1.5.x. Today it is a design-partner preview, not a public release.</li>
-      </ul>
-    </div>
-  </section>
-
-  <section id="publications">
-    <div class="field-label rev"><span class="idx">§</span> Publications <span class="cmt">// A. Harrison, 2026 · measured, sourced</span></div>
-    <ul class="pubs">
-      <li class="pub rev">
-        <div class="py">2026.05</div>
-        <div>
-          <h3>FAVES V4: A Production-Deployed Compliance and Liability Screening System for Drug Discovery at 122M-Compound Scale</h3>
-          <div class="pv">ChemRxiv Preprint</div>
-          <p class="pd">First cheminformatics screening system whose full HHS/ONC- and NIST AI 600-1-aligned governance is described in operational detail. Scored <b>341 of 342</b> across five predetermined tests; the one miss was a whitelist bug (a wrong SMILES for cortisol) that the full benchmark caught and change control fixed. A single API call returns regulatory status (DEA / FDA / CWC / EPA / EU REACH), 1,585 structural alerts via RDKit FilterCatalog, BOILED-Egg pharmacokinetic classification, and InChIKey prior-art lookup. About 0.45 s per call with a cached prior-art answer and about 3.1 s with a live PubChem lookup (May 2026 benchmark), over a precomputed cache of <b>122,407,635</b> documents.</p>
-          <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003738/v3" target="_blank" rel="noopener" class="pl">Read on ChemRxiv →</a>
-        </div>
-      </li>
-      <li class="pub rev">
-        <div class="py">2026.04</div>
-        <div>
-          <h3>NovoExpert-2: ADMET Prediction via Gradient-Boosted Trees on MapLight Fingerprints and GIN Embeddings</h3>
-          <div class="pv">ChemRxiv Preprint</div>
-          <p class="pd"><b>Three audited wins</b> over the current TDC #1 (MapLight+GNN) on AUPRC, TDC's standard metric for these endpoints: CYP3A4 Substrate, Carbon-Mangels (+0.013); Clearance Hepatocyte, AZ (+0.011); and DILI (+0.003 to +0.006). None clears the +0.02 landmark margin. CatBoost ensembles with MapLight (2573-bit) and GIN (300-dim) fingerprints, plus Chemprop v2 D-MPNN for DILI.</p>
-          <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15000061/v2" target="_blank" rel="noopener" class="pl">Read on ChemRxiv →</a>
-        </div>
-      </li>
-    </ul>
-    <div style="margin-top:26px"><a href="https://scholar.google.com/citations?hl=en&user=O3Bdfh8AAAAJ" target="_blank" rel="noopener" class="pl mono rev" style="font-size:11px;letter-spacing:.06em">View all on Google Scholar →</a></div>
-  </section>
-
-  <section id="projects">
-    <div class="field-label rev"><span class="idx">§</span> Projects <span class="cmt">// what shipped</span></div>
-    <div class="projs">
-      <div class="proj rev">
-        <div class="pt">Open source · Engine</div>
-        <h3>NovoMCP</h3>
-        <p class="pb">One engine, two surfaces (MCP + REST). <b>69 tools</b> across cheminformatics, ADMET, docking, MD, quantum chemistry, structure prediction, materials science, and an 11-stage autonomous discovery funnel. Clone it and it boots with zero external services; <b>18 tools</b> work on a fresh clone, the rest unlock as you wire optional compute. A pluggable spine (auth / metering / audit) swaps local ↔ hosted ↔ custom by env flag. Wraps open compute (RDKit, GROMACS, AutoDock-GPU, OpenFold, Boltz, Gnina, xTB, ANI-2x, MACE) and sources its cheminformatics from the open novomcp-lite package (since v1.4.0). Apache-2.0 top level; orchestration core BSL 1.1 → Apache 2029.</p>
-        <div class="plinks">
-          <a href="https://github.com/NovoMCP/novomcp" target="_blank" rel="noopener">Repo →</a>
-          <a href="https://novomcp.com/engine" target="_blank" rel="noopener">novomcp.com/engine →</a>
-          <a href="https://docs.novomcp.com/" target="_blank" rel="noopener">Docs →</a>
-        </div>
-      </div>
-      <div class="proj rev">
-        <div class="pt">Open source · Local deployment</div>
-        <h3>Novo Station</h3>
-        <p class="pb">The NovoMCP compute core on NVIDIA DGX Spark: GPU molecular dynamics (GROMACS), GPU docking (AutoDock-GPU), MACE and ANI-2x potentials, the ALCHEMI toolkit, xTB / CREST, and 31 ADMET models, brought up on one GB10 desktop system from one compose file of prebuilt arm64 images. I measured it against a datacenter L40S: about 0.4× the raw MD speed at about a third of the power, so <b>1.2–1.5× the throughput per watt</b>. <b>The design call: name the edges.</b> Structure prediction, generative design, and free-energy methods are outside this release, and three default tools still query public databases (ChEMBL, RCSB, bioRxiv).</p>
-        <div class="plinks">
-          <a href="https://novomcp.com/novo-station" target="_blank" rel="noopener">novomcp.com/novo-station →</a>
-          <a href="https://docs.novomcp.com/novo-station-dgx-spark/" target="_blank" rel="noopener">Quickstart →</a>
-          <a href="https://www.novomcp.com/news/what-actually-breaks-when-you-port-a-chemistry-stack-to-dgx-spark" target="_blank" rel="noopener">Field report →</a>
-        </div>
-      </div>
-      <div class="proj rev">
-        <div class="pt">Hosted · Compliance</div>
-        <h3>FAVES compliance API</h3>
-        <p class="pb">The moat around the OSS engine. Compliance and liability screening for pharma and biotech pipelines: regulatory status across eight frameworks (DEA, FDA, EPA, EU REACH, the Australian schedule, CWC, BTWC, OPCW), 1,585 structural alerts, BOILED-Egg pharmacokinetics, and prior-art lookup, each field with its provenance and a PROCEED / STOP / CAUTION verdict. Validated with acceptance criteria set before testing (341 of 342 recorded), seven governance documents, and an audit trail on every call. Informational early-discovery screening, not a regulatory determination. Closed and paid; access on request. Not shipped with the OSS engine.</p>
-        <div class="plinks">
-          <a href="https://novomcp.com/faves" target="_blank" rel="noopener">novomcp.com/faves →</a>
-          <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003738/v3" target="_blank" rel="noopener">FAVES V4 preprint →</a>
-        </div>
-      </div>
-      <div class="proj rev">
-        <div class="pt">Preview · Workstation</div>
-        <h3>NovoWorkbench</h3>
-        <p class="pb">The molecule canvas, 3D viewers, and discovery funnel as a native desktop for macOS and Windows. Local RDKit, offline alert screening (PAINS + druglikeness rule sets), bring-your-own-LLM chat, model-agnostic. Tauri + Python sidecar; Apple Developer ID notarized (team 8N9K9B7Y69). Design-partner preview; ships as OSS in v1.5.x.</p>
-        <div class="plinks">
-          <a href="https://novomcp.com/novoworkbench" target="_blank" rel="noopener">About →</a>
-          <a href="https://novomcp.com/sales-inquiry" target="_blank" rel="noopener">Request early access →</a>
-        </div>
-      </div>
-      <div class="proj rev">
-        <div class="pt">Open source · Apache-2.0</div>
-        <h3>novomcp-lite</h3>
-        <p class="pb">NovoMCP's cheminformatics, standalone, for people who want the wrappers rather than the whole engine. <code>pip install novomcp-lite</code>: <b>8 zero-config tools</b> (RDKit properties, profiling, synthetic-accessibility, PAINS/BRENK alerts, library screening, plus ChEMBL / ClinicalTrials.gov / bioRxiv search), as a Python library or an MCP server. Two dependencies, no keys. The exact code the full engine runs on, so the numbers match. Prompted by a researcher who wired the engine to his agent and asked for a lighter build.</p>
-        <div class="plinks">
-          <a href="https://github.com/NovoMCP/novomcp-lite" target="_blank" rel="noopener">GitHub →</a>
-          <a href="https://pypi.org/project/novomcp-lite/" target="_blank" rel="noopener">PyPI →</a>
-        </div>
-      </div>
-      <div class="proj rev">
-        <div class="pt">Open source · MIT</div>
-        <h3>NovoMD</h3>
-        <p class="pb">SMILES in, 32+ molecular descriptors out, from a real 3D conformer. Geometry, energy, electrostatics, surface, and volume, calculated on your own machine, no account, no API key. Ships as a Python library, a CLI, a Hugging Face MCP endpoint, and a Docker REST service: the one-engine-many-surfaces pattern at library scale, fully open. <b>The design call: scope discipline.</b> No ADMET, no pKa, no binding, documented in the README and shipped as an agent skill so assistants are told explicitly where the tool's authority ends.</p>
-        <div class="plinks">
-          <a href="https://github.com/ariharrisonlab/NovoMD" target="_blank" rel="noopener">GitHub →</a>
-          <a href="https://huggingface.co/spaces/quantnexusai/novomd" target="_blank" rel="noopener">Hugging Face MCP →</a>
-        </div>
-      </div>
-      <div class="proj rev">
-        <div class="pt">Systems · Autonomy</div>
-        <h3>Autonomous Systems</h3>
-        <p class="pb">Before NovoMCP: reinforcement-learning agents in high-stakes manufacturing. Continuous operation. Self-diagnosing on failure. Improving without intervention. The architectural pattern is the same one NovoMCP runs on: agents that pursue objectives, not just answer questions. The domain changed. The systems thinking did not.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="writing">
-    <div class="field-label rev"><span class="idx">§</span> Writing</div>
-    <ul class="writing">
-      <a href="https://www.novomcp.com/news/what-actually-breaks-when-you-port-a-chemistry-stack-to-dgx-spark" target="_blank" rel="noopener" class="post rev">
-        <div class="pdate">2026.10</div>
-        <div>
-          <h3>What actually breaks when you port a chemistry stack to DGX Spark</h3>
-          <div class="pex">Five porting failures on GB10. Each one looked like the chip; all five resolved in packaging, threading, memory allocation, and versions.</div>
-        </div>
-      </a>
-      <a href="https://substack.com/home/post/p-195517589" target="_blank" rel="noopener" class="post rev">
-        <div class="pdate">2026.04</div>
-        <div>
-          <h3>Server-Side Tool Search for a 62-Tool MCP Platform</h3>
-          <div class="pex">What happens when the AI vendor's fix doesn't reach you. In-memory semantic retrieval, 25 ms per query, 100% recall, and the latent bugs it surfaced.</div>
-        </div>
-      </a>
-      <a href="https://novoquantnexus.substack.com/p/why-most-ai-pilots-fail-the-missing" target="_blank" rel="noopener" class="post rev">
-        <div class="pdate">2026.02</div>
-        <div>
-          <h3>Why Most AI Pilots Fail: The Missing Infrastructure Layer</h3>
-          <div class="pex">Reasoning is only 10% of the battle. The other 90% is the architectural bridge that enables reliable action in regulated domains.</div>
-        </div>
-      </a>
-      <a href="https://novoquantnexus.substack.com/p/scaling-mcp-lessons-from-100m-records" target="_blank" rel="noopener" class="post rev">
-        <div class="pdate">2026.02</div>
-        <div>
-          <h3>Scaling MCP: Lessons from 122M Compounds</h3>
-          <div class="pex">What changes when you shift from query-time computation to a pre-computed prediction engine. Sub-50 ms latency for agents.</div>
-        </div>
-      </a>
-      <a href="https://novoquantnexus.substack.com/p/from-conversational-to-computational" target="_blank" rel="noopener" class="post rev">
-        <div class="pdate">2026.02</div>
-        <div>
-          <h3>From Conversational to Computational AI</h3>
-          <div class="pex">How the engine moves models beyond chat interfaces and into high-stakes decision pipelines.</div>
-        </div>
-      </a>
-    </ul>
-    <a href="https://substack.com/@ariharrisonlab" target="_blank" rel="noopener" class="more rev">All writing on Substack →</a>
-  </section>
-
-  <section id="contact">
-    <div class="field-label rev"><span class="idx">§</span> Contact</div>
-    <div class="contact rev">
-      <p class="big">Open to Product Manager and 0-to-1 product leadership roles.</p>
-      <div class="clinks">
-        <a href="mailto:ariharrisonlab@gmail.com">ariharrisonlab@gmail.com</a>
-        <a href="https://www.linkedin.com/in/ariharrisonlab/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://github.com/ariharrisonlab" target="_blank" rel="noopener">GitHub ↗</a>
-        <a href="portfolio.html">Portfolio →</a>
-      </div>
-      <p class="cnote">RESUME: in revision, available on request. // SF / Bay Area or remote.</p>
-    </div>
-  </section>
-
+<header class="yellow"><div class="in"><strong>Ari Harrison</strong>
+<nav aria-label="Main"><a href="#decisions">Decisions</a><a href="#before">Earlier roles</a><a href="#research">Research</a><a href="#contact">Contact</a></nav></div></header>
+<main>
+<section class="hero yellow"><div class="in">
+<div>
+<h1>I find where people get stuck, then build the way through.</h1>
+<p class="lead">I’m a technical product manager. I started out in sales and customer service, built apps for clients through my own agencies, and now build NovoMCP, which lets AI agents run chemistry software.</p>
+<div class="acts"><a href="#decisions">See product decisions</a><a href="#contact">Get in touch</a></div>
 </div>
+<div class="board" id="board">
+<div class="cols">
+<div><h2>What I heard</h2><ul>
+<li data-k="a"><a href="#brandrep">Deals were lost waiting for a transfer</a><i class="jack"></i></li>
+<li data-k="b"><a href="#ghostqode">A client didn’t know what they wanted to build</a><i class="jack"></i></li>
+<li data-k="c"><a href="#medversant">A client had asked for a dashboard for about three years</a><i class="jack"></i></li>
+<li data-k="d"><a href="#realwired">Banks kept emailing us to move their files along</a><i class="jack"></i></li>
+<li data-k="e"><a href="#pricing">Four price tiers, but two kinds of buyer</a><i class="jack"></i></li>
+<li data-k="f"><a href="#lite">A researcher asked for a lighter build</a><i class="jack"></i></li>
+</ul></div>
+<div class="r"><h2>What changed</h2><ul>
+<li data-k="c"><a href="#medversant">A dashboard that ended manual tracking</a><i class="jack"></i></li>
+<li data-k="a"><a href="#brandrep">About 10 lost deals a day became 1 or 2</a><i class="jack"></i></li>
+<li data-k="e"><a href="#pricing">Two ways to buy</a><i class="jack"></i></li>
+<li data-k="b"><a href="#ghostqode">An app for horse owners, with a plan to sell it</a><i class="jack"></i></li>
+<li data-k="f"><a href="#lite">An eight-tool package</a><i class="jack"></i></li>
+<li data-k="d"><a href="#realwired">Self-service, and those emails fell to zero</a><i class="jack"></i></li>
+</ul></div>
+</div>
+<svg id="cords" aria-hidden="true"></svg>
+</div>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    <div class="fl">© 2026 ARI HARRISON · The systems that turn model reasoning into decisions you can act on.</div>
-    <ul class="fr">
-      <li><a href="https://x.com/ariharrisonlab" target="_blank" rel="noopener">X</a></li>
-      <li><a href="https://scholar.google.com/citations?hl=en&user=O3Bdfh8AAAAJ" target="_blank" rel="noopener">Scholar</a></li>
-      <li><a href="https://www.linkedin.com/in/ariharrisonlab/" target="_blank" rel="noopener">LinkedIn</a></li>
-      <li><a href="https://github.com/ariharrisonlab" target="_blank" rel="noopener">GitHub</a></li>
-    </ul>
-  </div>
-</footer>
+<section class="band ox" id="novomcp"><div class="in now">
+<div>
+<h2>What I’m building now: NovoMCP</h2>
+<p>NovoMCP is an open-core engine that gives AI agents one way to run computational chemistry tools: property prediction, docking, molecular dynamics and quantum chemistry. A researcher can use it from an assistant such as Claude, or from their own code.</p>
+<p>I started it in stealth in April 2023 and opened the code in July 2026. As a solo founder I own the product, engineering, pricing and docs. That included moving about 30 services from Azure to AWS in about 12 weeks with no customer-visible downtime.</p>
+<div class="links"><a href="https://github.com/NovoMCP/novomcp">Code on GitHub</a><a href="https://docs.novomcp.com/">Documentation</a><a href="https://novomcp.com/engine">Product site</a></div>
+</div>
+<dl class="facts">
+<div><dt>69</dt><dd>chemistry tools behind one interface</dd></div>
+<div><dt>18</dt><dd>run locally in under two minutes, with no account or API key</dd></div>
+<div><dt>11</dt><dd>stages in the discovery workflow, with the researcher confirming along the way</dd></div>
+<div><dt>122M</dt><dd>compounds with predicted properties, published as open data on AWS</dd></div>
+</dl>
+</div></section>
+
+<section class="band" id="decisions"><div class="in">
+<h2>Product decisions, and what I’d change</h2>
+<p class="intro">Five calls from NovoMCP. Most of them involved taking something away.</p>
+
+<article id="pricing"><h3>I cut four price tiers down to two choices</h3>
+<dl class="say">
+<div><dt>The problem</dt><dd>The hosted product had a credit ladder: Free, Core, Scale and Enterprise. Behind it were only two real buyers, people who run the engine themselves and people who want it set up for them.</dd></div>
+<div><dt>The call</dt><dd>Self-host for free, or pay for a deployment service. Nothing in between.</dd></div>
+<div><dt>The trade-off</dt><dd>There is no self-serve upgrade from free to paid. In return, the choice is clear and the billing complexity is gone.</dd></div>
+<div><dt>What I’d do differently</dt><dd>I built credit accounting and billing before demand justified them. Next time I’d add metering when a paying customer asks.</dd></div>
+</dl></article>
+
+<article id="lite"><h3>A user asked for less, so I shipped less</h3>
+<dl class="say">
+<div><dt>The problem</dt><dd>A researcher connected NovoMCP to their own agent, then asked for a lighter version without the full engine.</dd></div>
+<div><dt>The call</dt><dd>I released novomcp-lite: eight tools, two dependencies and no keys.</dd></div>
+<div><dt>The trade-off</dt><dd>A second package could drift from the first. So the full engine imports the same code, and both give the same numbers.</dd></div>
+<div><dt>See it</dt><dd><a href="https://github.com/NovoMCP/novomcp-lite">novomcp-lite on GitHub</a></dd></div>
+</dl></article>
+
+<article id="control"><h3>I dropped full autonomy and kept the researcher in charge</h3>
+<dl class="say">
+<div><dt>The problem</dt><dd>The first design let AI run whole discovery campaigns by itself. In drug discovery, people need to see and question each step.</dd></div>
+<div><dt>The call</dt><dd>I replaced it with an 11-stage workflow that asks the researcher to confirm as it goes, inside the assistant they already use.</dd></div>
+<div><dt>The trade-off</dt><dd>It is slower than letting an agent run free, and it needs a person present.</dd></div>
+<div><dt>What changed</dt><dd>There was less code to maintain, and every tool call lands in an audit log that someone can check later.</dd></div>
+</dl></article>
+
+<article id="open"><h3>I opened the engine and kept compliance paid</h3>
+<dl class="say">
+<div><dt>The problem</dt><dd>A closed, hosted platform asked people to sign up before they could judge whether it worked.</dd></div>
+<div><dt>The call</dt><dd>I opened the code, with Apache-2.0 for most of it and the more restrictive BSL 1.1 for the core. Compliance screening and deployment stayed paid.</dd></div>
+<div><dt>The trade-off</dt><dd>Anyone can run it without paying me. The business has to earn its money on the parts regulated teams need help with.</dd></div>
+<div><dt>What I’d do differently</dt><dd>I built a tiered hosting model before testing whether hosting was the business. I’d test that first.</dd></div>
+</dl></article>
+
+<article id="search"><h3>The test passed, and I still went after the misses</h3>
+<dl class="say">
+<div><dt>The problem</dt><dd>With more than 60 tools, an AI assistant struggles to pick the right one. I built a search step to narrow the list.</dd></div>
+<div><dt>The call</dt><dd>I set a 90% release bar before testing. The search found the right tool 95.8% of the time on 50 prompts, and I traced the misses anyway.</dd></div>
+<div><dt>What changed</dt><dd>The misses came from a flaw I could fix, and the same test then reached 100%.</dd></div>
+<div><dt>Read more</dt><dd><a href="https://substack.com/home/post/p-195517589">How the tool search works</a></dd></div>
+</dl></article>
+</div></section>
+
+<section class="band" id="before" style="padding-top:0"><div class="in">
+<h2>Earlier roles taught me where to look</h2>
+<p class="intro">Sales, customer service, engineering and two agencies of my own, newest first.</p>
+
+<!-- One article per role. To add a story, add a <p> with a <b> title inside .tales; use class="tales two" for two or more. -->
+<article id="realwired"><div><h3>Realwired</h3><p class="role">Customer Success Engineer, 2023 to 2024</p></div>
+<div class="tales two">
+<p class="big"><b>Up to 10 emails a day, down to zero</b><span>Banks used our software to manage property appraisals. When a file’s status had to change, they emailed us to do it by hand. One bank sent 5 to 10 of those requests a day, and another sent 2 or 3. I interviewed the customers, wrote the spec, tested the new self-service screen and demoed it. Requests from both banks stopped.</span></p>
+<p><b>The demo that helped win a bank</b>A bank was running its appraisals in a spreadsheet. I worked with sales on a demo of how our software would handle them, and we won the contract.</p>
+<p><b>A snapshot instead of the full dashboard</b>An enterprise bank wanted to see a few key items at a glance. I took the feature from interviews and spec through testing and demo, and they loved it.</p>
+<p><b>A backlog people could trust again</b>Nobody was sure which tasks were done. I interviewed the team, archived what no longer mattered and grouped related work. We cleared about 75% of it, and the roadmap became clearer.</p>
+<p><b>Seeing what customers saw</b>I rebuilt our test logins so the team could retrace a customer’s steps. I also rewrote the manual and made the company’s first GIF walkthroughs.</p>
+</div></article>
+
+<article id="ghostqode"><div><h3>Ghostqode</h3><p class="role">Independent Product Lead, 2020 to 2023</p></div>
+<div class="tales two">
+<p class="big"><b>The client who didn’t know what to build</b><span>The owner of an equine business came to me without a clear idea. I kept asking questions until we had one: an app to track vet bills and medication for horses. I also suggested selling subscriptions to other owners nearby, so the app could earn money too.</span></p>
+<p><b>From first call to training</b>I ran the agency alone and built dozens of apps. I found the work, interviewed clients, wrote specs and did the design. Then I trained the people using each app.</p>
+<p><b>One tool for two comic book stores</b>An owner with two locations needed to manage staff, stock and special orders. My internal app gave them control over who could see what, a clearer view of inventory and a better way to handle customer requests.</p>
+</div></article>
+
+<article id="collide"><div><h3>Collide</h3><p class="role">Software Engineer, front end, 2019 to 2020</p></div>
+<div class="tales two"><p><b>A fix creators had been waiting for</b>Collide was a platform for artists and entertainers, and I spent a few hours each week on its help desk. One ticket had been open for over a year: phone numbers and emails didn’t turn into links. The code was hard to trace, so I broke pieces on purpose in preview until I found the right one.</p><p><b>Testing what made people stop</b>For a Wiz Khalifa partnership, I built two landing pages. The one that opened with his video did better than the one styled around his song. So many emails came in afterwards that we had to move our email setup.</p></div></article>
+
+<article id="utterblue"><div><h3>Utter Blue Technologies</h3><p class="role">Independent App Developer, 2017 to 2019</p></div>
+<div class="tales two"><p><b>More than 50 client apps in the app stores</b>My web agency made apps for restaurants, internal teams and people with a business idea. I built most of them on an app platform with custom code where needed, and some in Swift.</p><p><b>A product I chose to stop</b>I also built a simpler website builder and got two live sites onto a working prototype. It needed more than one person, and similar tools were arriving fast, so I ended it and joined a team.</p></div></article>
+
+<article id="medversant"><div><h3>Medversant</h3><p class="role">Client Services Manager, 2014 to 2016</p></div>
+<div class="tales two">
+<p class="big"><b>The dashboard a client had wanted for years</b><span>A large health plan working in many states couldn’t tell where its physicians stood in credentialing, the checks they pass before joining a network. It had been asking for a dashboard for about three years. I sold the project, wrote the specs and proved the data. Our developers built it, and the client had it in about nine months. Manual status tracking then ended on both sides.</span></p>
+<p><b>I learned the work by sitting beside it</b>I sat with outreach staff and developers, and asked verification and audit how they worked. I also asked the client’s team who used each report, then made three versions to suit them.</p>
+<p><b>“Incomplete” meant several things</b>A file could be stuck in outreach, in verification or sent back by audit. I defined each status, and wrote a table of rules for every state. The specs also had to tell true duplicates from physicians who worked in two states.</p>
+<p><b>Checked by hand first</b>I started from a spreadsheet of more than 300,000 rows. I spent weeks matching the data to our system, then spot-checked physicians at random with the client.</p>
+<p><b>Both sides could plan</b>The client could see what each physician was missing and help chase it, and we could plan our own staffing. It also freed me to take on another client.</p>
+</div></article>
+
+<article id="brandrep"><div><h3>BrandRep</h3><p class="role">Customer Service Manager, 2013 to 2014. Joined in sales.</p></div>
+<div class="tales two">
+<p class="big"><b>About 10 lost deals a day, down to 1 or 2</b><span>Sales would close a customer, then nobody was free to take the transfer and start onboarding. Customers got cold feet and cancelled. I balanced the team between incoming calls and sales transfers, so more customers were onboarded before they changed their minds.</span></p>
+<p><b>I asked for the job</b>The manager role had sat open for a month, so I emailed the founders and asked for it. I went on to lead about 20 people in-house, plus teams in Mexico and Jamaica, and to work with a contractor in the Philippines.</p>
+<p><b>About 45% fewer cancellations</b>That was across the whole department, over about five months. We got there by winning back customers who called to cancel.</p>
+<p><b>A service team that could sell</b>I trained the team to offer added services that suited the customer. The department began bringing in upsell revenue of its own every month.</p>
+<p><b>Customer evidence for the product team</b>I tracked complaints and calls, and worked with the CTO to turn them into specs. Confusion about SEO sites led to a clearer customer portal. My cancellation data also supported a colleague’s idea for a one-or-two-keyword search product, which became a popular add-on for the sales team.</p>
+</div></article>
+</div></section>
+
+<section class="band yellow" id="work"><div class="in">
+<h2>Ways to work with me</h2>
+<div class="ways">
+<div><h3>Full-time</h3><p>Technical product manager for AI platforms, developer tools or scientific software.</p></div>
+<div><h3>Fractional</h3><p>Product lead for an early team with a technical product and more ideas than time.</p></div>
+<div><h3>Consulting and contract</h3><p>Connecting AI agents to real tools, first-run experience, pricing and open-core licensing.</p></div>
+</div></div></section>
+
+<section class="band" id="research"><div class="in">
+<h2>Research and writing</h2>
+<p class="intro">Published results, with their limits.</p>
+<ul class="pubs">
+<li><a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15003738/v3">FAVES V4: compliance screening for drug discovery</a><span>ChemRxiv preprint, May 2026. Scored 341 of 342 on its tests. The paper explains the one miss. It is a screening aid, not a regulatory decision.</span></li>
+<li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6426760">Protocol-Mediated Execution Governance for LLM Agent Systems</a><span>SSRN, May 2026.</span></li>
+<li><a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15000061/v2">NovoExpert-2: predicting how drugs behave in the body</a><span>ChemRxiv preprint, April 2026. Beat the leading public benchmark entry on three measures, by small margins of 0.003 to 0.013.</span></li>
+<li><a href="https://registry.opendata.aws/novomcp-open-corpus-lite/">Open dataset of 122 million compounds</a><span>AWS Open Data. The properties are model predictions, not lab measurements.</span></li>
+<li><a href="https://www.novomcp.com/news/what-actually-breaks-when-you-port-a-chemistry-stack-to-dgx-spark">What actually breaks when you port a chemistry stack to DGX Spark</a><span>Article, October 2026. Five failures that looked like the chip and weren’t.</span></li>
+<li><a href="https://realariharrison.substack.com/p/why-most-ai-pilots-fail-the-missing">Why most AI pilots fail</a><span>Article, February 2026. More on <a href="https://substack.com/@ariharrisonlab">Substack</a>.</span></li>
+</ul>
+</div></section>
+</main>
+
+<footer class="band ox end" id="contact"><div class="in">
+<h2>Tell me what’s stuck</h2>
+<a class="mail" href="mailto:ariharrisonlab@gmail.com">ariharrisonlab@gmail.com</a>
+<p>Based in California, working there or remotely. Email me for my resume.</p>
+<p>MBA, 2022, and BS in Business Administration, 2021, Capella University.</p>
+<div class="links"><a href="https://www.linkedin.com/in/ariharrisonlab/">LinkedIn</a><a href="https://github.com/ariharrisonlab">GitHub</a><a href="https://scholar.google.com/citations?hl=en&amp;user=O3Bdfh8AAAAJ">Google Scholar</a><a href="https://x.com/ariharrisonlab">X</a></div>
+</div></footer>
 
 <script>
-  const ham=document.getElementById('hamburger'),nl=document.getElementById('navLinks');
-  ham.addEventListener('click',()=>nl.classList.toggle('open'));
-  nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>nl.classList.remove('open')));
-  const io=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),Math.min(i*40,160));io.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -30px 0px'});
-  document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+{
+const board=document.getElementById('board'),svg=document.getElementById('cords');
+const colour={a:'#f5b92b',b:'#ef4a36',c:'#8fd0e8',d:'#f2a3b3',e:'#fff1d6',f:'#e98a2b'};
+const mid=(el,o)=>{const r=el.getBoundingClientRect();return[r.left+r.width/2-o.left,r.top+r.height/2-o.top]};
+const draw=()=>{
+  const o=board.getBoundingClientRect(),w=o.width<520?5:8;
+  svg.innerHTML=Object.keys(colour).map(k=>{
+    const[[x,y],[u,v]]=[...board.querySelectorAll(`li[data-k=${k}] .jack`)].map(j=>mid(j,o));
+    const d=(u-x)*.45,sag=o.width<520?14:30,p=`M${x} ${y}C${x+d} ${y+sag} ${u-d} ${v+sag} ${u} ${v}`;
+    const plug=(a,b)=>`<circle cx="${a}" cy="${b}" r="${w}" fill="#1c050a"/><circle cx="${a}" cy="${b}" r="${w*.8}" fill="${colour[k]}"/>`;
+    return`<g data-k="${k}" fill="none" stroke-linecap="round"><path d="${p}" stroke="#1c050a88" stroke-width="${w}" transform="translate(0 ${w*.8})"/><path d="${p}" stroke="${colour[k]}" stroke-width="${w}"/><path d="${p}" stroke="#0003" stroke-width="${w}" stroke-dasharray="2 5" stroke-linecap="butt"/>${plug(x,y)}${plug(u,v)}</g>`}).join('');
+};
+const pick=e=>{const k=e.target.closest?.('li')?.dataset.k;board.classList.toggle('on',!!k);board.querySelectorAll('[data-k]').forEach(n=>n.classList.toggle('hit',n.dataset.k===k))};
+const clear=()=>board.classList.remove('on');
+board.addEventListener('pointerover',pick);board.addEventListener('pointerleave',clear);
+board.addEventListener('focusin',pick);board.addEventListener('focusout',clear);
+const boardSize=new ResizeObserver(draw);boardSize.observe(board);
+document.fonts?.ready.then(draw);document.fonts?.addEventListener('loadingdone',draw);
+}
 </script>
-
 </body>
 </html>
